@@ -39,10 +39,10 @@
   },
   "secret_fields": [],
   "resource_limits": {
-    "memory_max": "4M",
-    "cpu_quota": "1%",
-    "tasks_max": 1,
-    "limit_nofile": 16
+    "memory_max": "16M",
+    "cpu_quota": "25%",
+    "tasks_max": 8,
+    "limit_nofile": 64
   },
   "healthcheck": {
     "type": "exec",

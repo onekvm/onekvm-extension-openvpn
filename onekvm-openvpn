@@ -2,7 +2,14 @@
 # Health check only. OpenVPN is provided by the openvpn package and
 # onekvm-kernel-module-tun. OneKVM network settings owns the config.
 # This package does not run a resident service.
-case "$1" in
---health) exit 0 ;;
+set -eu
+case "${1:-}" in
+    --health)
+        /usr/sbin/openvpn --version >/dev/null
+        printf '{"ok":true}\n'
+        ;;
+    *)
+        printf 'usage: %s --health\n' "$0" >&2
+        exit 2
+        ;;
 esac
-exit 0
